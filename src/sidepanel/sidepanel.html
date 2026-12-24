@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-AI Window Capture</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img src="../../assets/icon32.png" alt="Logo" width="24" height="24" class="brand-icon" />
+          <div class="brand-text">
+            <h1 class="title">Window Capture</h1>
+            <div class="status-line">
+              <span class="dot" id="status-dot"></span>
+              <span id="status-text">Checking providers…</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="settings-btn"
+            class="icon-btn"
+            title="Open Settings"
+            aria-label="Open Settings"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="card controls-card">
+        <button type="button" id="primary-action-btn" class="btn primary lg">
+          <span id="primary-action-label">Start Window Capture</span>
+          <kbd id="shortcut-hint" class="kbd-hidden">Alt+Shift+Q</kbd>
+        </button>
+
+        <div class="btn-row" id="live-controls" hidden>
+          <button type="button" id="switch-source-btn" class="btn secondary">Switch Source</button>
+          <button type="button" id="stop-capture-btn" class="btn danger-outline">Stop Sharing</button>
+        </div>
+
+        <button type="button" id="scan-tab-btn" class="btn secondary">
+          <span>Quick Scan Visible Tab</span>
+          <span class="subtle-tag">No stream needed</span>
+        </button>
+
+        <div class="source-pill-row">
+          <span class="source-pill" id="capture-source-pill">Source: Not sharing</span>
+          <span class="source-pill" id="provider-pill">Providers: Checking…</span>
+        </div>
+        <p class="inline-error" id="capture-error" hidden></p>
+      </section>
+
+      <section class="card preview-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2>Capture Preview</h2>
+            <span class="meta-text" id="preview-meta"></span>
+          </div>
+          <button type="button" id="toggle-preview-btn" class="text-btn">Hide</button>
+        </div>
+
+        <div class="preview-body" id="preview-body">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <p class="placeholder-title">See the complete window or any tab</p>
+            <ol class="steps-list">
+              <li>Click <strong>Start Window Capture</strong> above.</li>
+              <li>Pick <strong>Entire Screen</strong>, a <strong>Chrome Window</strong>, or any <strong>Tab</strong>.</li>
+              <li>Press <kbd class="inline-kbd">Alt+Shift+Q</kbd> or click <strong>Capture &amp; Solve</strong> anytime.</li>
+            </ol>
+          </div>
+          <video id="live-video" class="preview-media" autoplay playsinline muted hidden></video>
+          <img id="captured-img" class="preview-media" alt="Last captured frame" hidden />
+          <div class="preview-tabs" id="preview-tabs" hidden>
+            <button type="button" id="view-live-btn" class="chip-btn active">Live feed</button>
+            <button type="button" id="view-snap-btn" class="chip-btn" disabled>Last captured</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card answer-card" id="answer-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2>Answer</h2>
+            <span class="meta-text" id="answer-provider-meta"></span>
+          </div>
+          <div class="answer-actions" id="answer-actions" hidden>
+            <button type="button" id="copy-btn" class="text-btn">Copy</button>
+            <button type="button" id="retry-btn" class="text-btn">Re-capture</button>
+          </div>
+        </div>
+
+        <div class="switch-banner" id="switch-banner" hidden></div>
+
+        <div class="loading-box" id="loading-box" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-text">Capturing and solving…</span>
+        </div>
+
+        <div class="headline-box" id="headline-box" hidden>
+          <span class="headline-label" id="headline-label">Correct Option</span>
+          <div class="headline-value" id="headline-value"></div>
+        </div>
+
+        <div class="answer-body" id="answer-body">
+          <p class="muted-empty">Your solved answer will appear here after capturing a window, screen, or tab.</p>
+        </div>
+
+        <div class="error-box" id="answer-error-box" hidden>
+          <p id="answer-error-text"></p>
+          <button type="button" id="error-settings-btn" class="btn secondary sm" hidden>
+            Open Settings
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <label class="footer-toggle">
+          <input type="checkbox" id="inpage-popup-toggle" checked />
+          <span>Float answer on page</span>
+        </label>
+        <span class="footer-note">No new tab opened</span>
+      </footer>
+    </div>
+
+    <canvas id="capture-canvas" hidden></canvas>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

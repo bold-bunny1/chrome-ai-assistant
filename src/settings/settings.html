@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-AI Instant Answer — Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <img
+            src="../../assets/icon48.png"
+            alt="Multi-AI Instant Answer icon"
+            class="brand-icon"
+            width="36"
+            height="36"
+          />
+          <div>
+            <h1>Multi-AI Instant Answer</h1>
+            <p class="subtitle">In-page AI assistant powered by multiple free APIs</p>
+          </div>
+        </div>
+        <span class="badge" id="stage-badge">Stage 6</span>
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>AI Provider Setup</h2>
+            <p class="hint inline-hint" id="provider-tier-note">
+              Choose a provider below to add your API key, customize its model, and test connectivity.
+            </p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="provider-enabled" />
+            <span>Enabled</span>
+          </label>
+        </div>
+
+        <form id="provider-form" class="form-grid" autocomplete="off">
+          <div class="field">
+            <label for="provider-select">Provider</label>
+            <select id="provider-select">
+              <option value="gemini">Google Gemini</option>
+              <option value="groq">Groq</option>
+              <option value="cerebras">Cerebras</option>
+              <option value="openrouter">OpenRouter</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="provider-key">API Key</label>
+            <input
+              type="password"
+              id="provider-key"
+              placeholder="Paste API key (leave blank to keep saved key)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="field-meta" id="provider-key-meta">No key saved</span>
+          </div>
+
+          <div class="field">
+            <label for="provider-model">Model ID (Text)</label>
+            <input
+              type="text"
+              id="provider-model"
+              list="provider-model-list"
+              placeholder="Model ID"
+              spellcheck="false"
+            />
+            <datalist id="provider-model-list"></datalist>
+            <span class="field-meta">Tip: Separate multiple models with commas (e.g. <code>model-a, model-b</code>) to auto-switch on rate limits.</span>
+          </div>
+
+          <div class="field" id="provider-vision-field">
+            <label for="provider-vision-model">Vision Model ID (Window Capture)</label>
+            <input
+              type="text"
+              id="provider-vision-model"
+              placeholder="Vision Model ID"
+              spellcheck="false"
+            />
+            <span class="field-meta" id="provider-vision-meta">Used for full window/screen/tab captures (comma-separated fallbacks supported).</span>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" id="provider-save-btn" class="btn primary">Save</button>
+            <button type="button" id="provider-test-btn" class="btn">Test Connection</button>
+            <button type="button" id="provider-clear-btn" class="btn danger">Remove Key</button>
+          </div>
+        </form>
+        <p class="hint" id="provider-message"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Capture &amp; Answer Preferences</h2>
+            <p class="hint inline-hint">Answers float directly on the page — no new tab is ever opened.</p>
+          </div>
+          <button type="button" id="prefs-save-btn" class="btn primary">Save Preferences</button>
+        </div>
+        <div class="prefs-grid">
+          <div class="field">
+            <label for="pref-style">Answer Style</label>
+            <select id="pref-style">
+              <option value="short">Short (direct + brief reason)</option>
+              <option value="step-by-step">Step-by-step reasoning</option>
+              <option value="bullet-points">Bullet points</option>
+              <option value="detailed">Detailed explanation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pref-theme">Theme</label>
+            <select id="pref-theme">
+              <option value="system">System default</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pref-quality">Capture Quality (JPEG %)</label>
+            <input type="number" id="pref-quality" min="70" max="98" step="1" value="92" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="pref-autoswitch" checked />
+            <span>Auto-failover to next AI provider</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="pref-inpage" checked />
+            <span>Float answer on page</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="pref-dblclick" checked />
+            <span>Double-click text detection</span>
+          </label>
+        </div>
+        <p class="hint" id="prefs-message"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Failover Priority &amp; Cooldowns</h2>
+            <p class="hint inline-hint">Requests try enabled vision providers top-to-bottom automatically.</p>
+          </div>
+          <button type="button" id="clear-cooldowns-btn" class="btn">Clear Cooldowns</button>
+        </div>
+        <ul class="provider-list" id="provider-list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Extension Health &amp; Stats</h2>
+          <button type="button" id="ping-btn" class="btn">Test Service Worker</button>
+        </div>
+        <div class="grid">
+          <div class="stat">
+            <span class="label">Service Worker</span>
+            <span class="value" id="sw-status">Checking…</span>
+          </div>
+          <div class="stat">
+            <span class="label">Version</span>
+            <span class="value" id="ext-version">—</span>
+          </div>
+          <div class="stat">
+            <span class="label">Shortcut</span>
+            <span class="value mono" id="shortcut-key">—</span>
+          </div>
+          <div class="stat">
+            <span class="label">Storage Status</span>
+            <span class="value" id="storage-status">Checking…</span>
+          </div>
+          <div class="stat">
+            <span class="label">Requests</span>
+            <span class="value" id="stat-total">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Succeeded</span>
+            <span class="value ok" id="stat-success">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Failed</span>
+            <span class="value" id="stat-failed">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Failovers</span>
+            <span class="value" id="stat-switches">0</span>
+          </div>
+        </div>
+        <p class="hint" id="health-message"></p>
+      </section>
+
+      <footer class="footer">
+        API keys are stored locally in <code>chrome.storage.local</code> and are never hardcoded or sent to third-party servers.
+      </footer>
+    </main>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

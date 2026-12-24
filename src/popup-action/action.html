@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-AI Window Capture</title>
+    <link rel="stylesheet" href="action.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="brand">
+        <img src="../../assets/icon32.png" alt="Logo" width="24" height="24" class="icon" />
+        <div class="brand-text">
+          <div class="name">AI Window Capture</div>
+          <div class="sub" id="status-line">Checking status…</div>
+        </div>
+      </div>
+
+      <button type="button" id="scan-btn" class="btn primary">
+        <span class="btn-label">Capture &amp; Float Answer</span>
+        <kbd id="shortcut-hint">Alt+Shift+Q</kbd>
+      </button>
+
+      <button type="button" id="open-panel-btn" class="btn">
+        <span class="btn-label">Window Capture Panel</span>
+        <span class="pill-tag" id="stream-tag">Side</span>
+      </button>
+
+      <button type="button" id="settings-btn" class="btn subtle-btn">
+        Open Settings
+      </button>
+
+      <p class="msg" id="msg"></p>
+    </div>
+    <script type="module" src="action.js"></script>
+  </body>
+</html>

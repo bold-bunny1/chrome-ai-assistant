@@ -1,0 +1,15 @@
+{
+  "name": "multi-ai-instant-answer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:stage1": "node tests/stage1-check.mjs",
+    "test:stage2": "node tests/stage2-check.mjs",
+    "test:stage3": "node tests/stage3-check.mjs",
+    "test:stage4": "node tests/stage4-check.mjs",
+    "test:stage5": "node tests/stage5-check.mjs",
+    "test:mcq": "node tests/mcq-check.mjs",
+    "test:window-capture": "node tests/window-capture-check.mjs"
+  }
+}

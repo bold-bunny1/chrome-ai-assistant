@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stage 2 — Question Detection Test Page</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 780px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.65;
+        color: #18181b;
+        background: #fafafa;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #e4e4e7;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+      }
+      h1 { font-size: 22px; margin-bottom: 6px; }
+      h2 { font-size: 15px; margin: 0 0 10px; color: #4f46e5; }
+      input, textarea, [contenteditable="true"] {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        margin: 8px 0;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        font: inherit;
+      }
+      #event-log {
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+        min-height: 80px;
+        white-space: pre-wrap;
+      }
+      button {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: 1px solid #d4d4d8;
+        background: #fff;
+        cursor: pointer;
+      }
+      .monaco-editor {
+        background: #1e1e2e;
+        color: #cdd6f4;
+        padding: 10px;
+        border-radius: 8px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Stage 2 — Double-Click &amp; Shortcut Test Page</h1>
+    <p>Double-click any word in the sample questions below (or highlight text and press <strong>Alt+Shift+Q</strong>).</p>
+
+    <section>
+      <h2>1. Repeated Words in Same Paragraph</h2>
+      <p>What is the capital of France? What is the capital of Germany? (Try double-clicking the second "capital".)</p>
+    </section>
+
+    <section>
+      <h2>2. Quiz / Abbreviations / Decimals</h2>
+      <p><span>Q1.</span> <span>What did Dr. Smith mean by e.g. recursion vs. iteration at 3.14 seconds?</span></p>
+      <p>2) Explain the difference between synchronous and asynchronous execution in JavaScript.</p>
+    </section>
+
+    <section>
+      <h2>3. FAQ &amp; Documentation</h2>
+      <details open>
+        <summary>Why does HTTP 429 happen when calling free AI APIs?</summary>
+        <p>Providers apply per-minute or daily rate limits to protect shared infrastructure.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>4. Multiple-Choice Questions (Option Detection)</h2>
+      <div>
+        <p>Which HTTP status code indicates a rate limit or too many requests?</p>
+        <p>A) 401 Unauthorized</p>
+        <p>B) 403 Forbidden</p>
+        <p>C) 429 Too Many Requests</p>
+        <p>D) 503 Service Unavailable</p>
+      </div>
+      <hr />
+      <fieldset>
+        <legend>Which protocol is stateless at the application layer?</legend>
+        <label><input type="radio" name="proto" /> TCP</label><br />
+        <label><input type="radio" name="proto" /> HTTP</label><br />
+        <label><input type="radio" name="proto" /> SSH</label><br />
+        <label><input type="radio" name="proto" /> FTP</label>
+      </fieldset>
+      <hr />
+      <div>
+        <p>Which data structure operates on FIFO (First In, First Out)?</p>
+        <ol>
+          <li>Stack</li>
+          <li>Queue</li>
+          <li>Binary Tree</li>
+          <li>Hash Map</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Dynamically Rendered Content</h2>
+      <button type="button" id="add-dynamic">Add Dynamic Question</button>
+      <div id="dynamic-container"></div>
+    </section>
+
+    <section>
+      <h2>5. Should Be Ignored on Double-Click</h2>
+      <input type="text" value="Double-clicking inside this input should be ignored." />
+      <textarea rows="2">Double-clicking inside this textarea should be ignored.</textarea>
+      <div contenteditable="true">Double-clicking inside this contenteditable area should be ignored.</div>
+      <p>
+        <button type="button">Double-click button ignored</button>
+        &nbsp;
+        <a href="#ignored">Double-click link ignored (shortcut allowed)</a>
+      </p>
+      <div class="monaco-editor">function ignoredCodeEditor() { return "skip double-click"; }</div>
+    </section>
+
+    <section>
+      <h2>Live Detection Log (from <code>multi-ai:question-detected</code>)</h2>
+      <div id="event-log">Waiting for double-click or Alt+Shift+Q...</div>
+    </section>
+
+    <script>
+      const logEl = document.getElementById('event-log');
+      let count = 0;
+
+      document.addEventListener('multi-ai:question-detected', (event) => {
+        count += 1;
+        const d = event.detail;
+        const line = `[#${count}] (${d.source}, expanded=${d.expanded}, len=${d.question.length}) ${d.question}`;
+        logEl.textContent = count === 1 ? line : `${line}\n${logEl.textContent}`;
+      });
+
+      document.getElementById('add-dynamic').addEventListener('click', () => {
+        const p = document.createElement('p');
+        p.textContent = `Dynamic Q${Date.now() % 1000}: How does Shadow DOM isolate CSS styles on a webpage?`;
+        document.getElementById('dynamic-container').appendChild(p);
+      });
+    </script>
+  </body>
+</html>
